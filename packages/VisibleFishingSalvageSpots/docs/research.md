@@ -45,9 +45,18 @@ original dungeon-gate system, avoiding additional Blueprint runtime logic,
 unsafe cooked-Niagara cloning, and unstable UE4SS runtime asset swaps. The
 system retains its original appearance.
 
+## Palworld 1.1 rebuild
+
+The earlier actor exports were each 170 bytes shorter than the 1.1
+versions. Rebuild both actors from the installed game. Only redirect the
+Niagara system import and its package. Preserve the component name,
+Blueprint bytecode and other exports. The original actor imports
+`NS_SingleStar`, while the old tool expected an intermediate pickup-tower
+effect. Keep the native material parameters when adding the two scalars.
+
 ## Dependencies
 
-- Palworld 1.0 game files at the configured `GamePath`.
+- Palworld 1.1.0.106683 game files at the configured `GamePath`.
 - FModel and local mappings for asset discovery.
 - repak for extraction and packaging.
 

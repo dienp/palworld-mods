@@ -1,6 +1,7 @@
-﻿tools/
+tools/
 work/original/
 work/staging/
 dist/*
 !dist/.gitkeep
 *.pak.disabled
+/package/VisibleFishingSalvageSpots/Paks/*.pak

@@ -10,7 +10,8 @@ packages, research notes, and Codex automation.
 | `distinct-base-icons` | Paks | Development |
 | `deep-salvage` | Lua (server) | Development |
 | `scatterspam-capture` | Lua | 1.0.0 |
-| `visible-fishing-salvage-spots` | Paks | 1.0.0 |
+| `visible-fishing-salvage-spots` | Paks + Lua | [1.1.2 (Palworld 1.1)](packages/VisibleFishingSalvageSpots/README.md) |
+| `warlike-terraprisma` | Lua | [0.1.0 (Palworld 1.1)](packages/WarlikeTerraprisma/README.md) |
 | `init-palworld-mod` | Codex skill | Reusable tooling |
 
 ## Getting started

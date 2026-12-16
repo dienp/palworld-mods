@@ -1,0 +1,24 @@
+{
+  "ModName": "Combat Targeting for Terraprisma & Drone Launcher",
+  "PackageName": "WarlikeTerraprisma",
+  "Thumbnail": "thumbnail.png",
+  "Version": "0.1.0",
+  "DebugMode": false,
+  "MinRevision": 106683,
+  "Author": "ptd",
+  "Dependencies": [
+    "UE4SSExperimentalPW"
+  ],
+  "Tags": [
+    "UE4SS",
+    "Gameplay"
+  ],
+  "InstallRule": [
+    {
+      "Type": "Lua",
+      "Targets": [
+        "."
+      ]
+    }
+  ]
+}

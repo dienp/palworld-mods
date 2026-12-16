@@ -22,6 +22,35 @@ if (!File.Exists(input) || !File.Exists(mappingsPath))
 }
 
 var mappings = new Usmap(mappingsPath);
+if (mode == "patch-actor")
+{
+    // Keep the cooked Blueprint (including all component names and bytecode) opaque.
+    var actor = new UAsset(input, EngineVersion.VER_UE5_1, mappings, CustomSerializationFlags.SkipParsingExports);
+    var marker = actor.Imports.SingleOrDefault(i =>
+        i.ClassName.ToString() == "NiagaraSystem" && i.ObjectName.ToString() == "NS_SingleStar");
+    var package = actor.Imports.SingleOrDefault(i =>
+        i.ClassName.ToString() == "Package" &&
+        i.ObjectName.ToString() == "/Game/Pal/Effect/Common/Glow/NS_SingleStar");
+    if (marker is null || package is null || marker.OuterIndex.Index != -actor.Imports.IndexOf(package) - 1)
+    {
+        Console.Error.WriteLine("Expected the salvage actor's NS_SingleStar import and package.");
+        return 7;
+    }
+
+    const string effect = "NS_Dungeon_Gate_In_WorldTree";
+    marker.ObjectName = FName.FromString(actor, effect);
+    package.ObjectName = FName.FromString(actor, "/Game/Pal/Effect/Common/Dungeon_Gate/" + effect);
+    Directory.CreateDirectory(Path.GetDirectoryName(output)!);
+    actor.Write(output);
+    if (!File.ReadAllBytes(Path.ChangeExtension(input, ".uexp")).AsSpan()
+        .SequenceEqual(File.ReadAllBytes(Path.ChangeExtension(output, ".uexp"))))
+    {
+        throw new InvalidDataException("Patching the marker changed the Blueprint export data.");
+    }
+    Console.WriteLine($"Repointed NS_SingleStar to {effect} in {output}.");
+    return 0;
+}
+
 var asset = new UAsset(input, EngineVersion.VER_UE5_1, mappings);
 var json = JsonNode.Parse(asset.SerializeJson())!;
 
@@ -53,7 +82,7 @@ else if (mode == "material")
         return 5;
     }
 
-    scalars.Clear();
+    // Retain the game material parameters, including RefractionDepthBias.
     AddScalar(scalars, template, "Base Color Intensity", 2.0);
     AddScalar(scalars, template, "Base Emissive Intensity", 8.0);
 
@@ -94,34 +123,6 @@ else if (mode == "clone-ray")
         return 9;
     }
     Console.WriteLine($"Renamed {renamed} ray identifiers and recolored {recolored} linear colors.");
-}
-else if (mode == "patch-actor")
-{
-    var paths = ReplaceStrings(
-        json,
-        "/Game/Pal/Effect/Common/Glow/NS_ItemPickupTower_Glow",
-        "/Game/Pal/Effect/Common/Dungeon_Gate/NS_Dungeon_Gate_In_WorldTree");
-    var names = ReplaceStrings(
-        json,
-        "NS_ItemPickupTower_Glow",
-        "NS_Dungeon_Gate_In_WorldTree");
-    if (paths == 0 || names == 0)
-    {
-        Console.Error.WriteLine(
-            $"Expected the salvage actor's pickup-tower reference; paths {paths}, names {names}.");
-        return 7;
-    }
-
-    if (json["NameMap"] is JsonArray actorNames)
-    {
-        AddName(actorNames, "NS_Dungeon_Gate_In_WorldTree");
-        AddName(
-            actorNames,
-            "/Game/Pal/Effect/Common/Dungeon_Gate/NS_Dungeon_Gate_In_WorldTree");
-    }
-
-    Console.WriteLine(
-        $"Repointed {paths} system paths and {names} Niagara identifiers to the Dungeon Gate in World Tree effect.");
 }
 else
 {

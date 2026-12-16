@@ -1,11 +1,12 @@
-﻿{
+{
     "SchemaVersion":  1,
     "ModName":  "Visible Fishing Salvage Spots",
     "PackageName":  "VisibleFishingSalvageSpots",
     "ModType":  "Paks",
+    "PakVersion":  "1.1.1",
     "GamePath":  "",
     "RepakPath":  "tools/repak/repak.exe",
     "StagingPath":  "work/staging",
     "DistPath":  "dist",
-    "WorkshopItemId":  null
+    "WorkshopItemId":  "3770281347"
 }

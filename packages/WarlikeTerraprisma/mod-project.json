@@ -1,0 +1,16 @@
+{
+  "SchemaVersion": 1,
+  "ModName": "Combat Targeting for Terraprisma & Drone Launcher",
+  "PackageName": "WarlikeTerraprisma",
+  "ModType": "Lua",
+  "GamePath": "",
+  "RepakPath": "",
+  "StagingPath": "work/staging",
+  "DistPath": "dist",
+  "WorkshopItemId": "3784485967",
+  "Diagnostics": {
+    "Enabled": false,
+    "Notifications": false,
+    "Console": false
+  }
+}

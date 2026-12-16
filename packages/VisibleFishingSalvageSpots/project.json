@@ -17,5 +17,5 @@
       }
     }
   },
-  "tags": ["type:mod", "format:paks"]
+  "tags": ["type:mod", "format:paks", "format:lua", "runtime:client"]
 }

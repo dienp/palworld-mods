@@ -1,23 +1,30 @@
-﻿{
-    "ModName":  "Visible Fishing Salvage Spots",
-    "PackageName":  "VisibleFishingSalvageSpots",
-    "Thumbnail":  "thumbnail.png",
-    "Version":  "1.1.0",
-    "DebugMode":  false,
-    "MinRevision":  619,
-    "Author":  "ptd",
-    "Dependencies":  [
-
-                     ],
-    "Tags":  [
-                 "Utilities"
-             ],
-    "InstallRule":  [
-                        {
-                            "Type":  "Paks",
-                            "Targets":  [
-                                            "./Paks/"
-                                        ]
-                        }
-                    ]
+{
+  "ModName": "Visible Fishing Salvage Spots",
+  "PackageName": "VisibleFishingSalvageSpots",
+  "Thumbnail": "thumbnail.png",
+  "Version": "1.1.2",
+  "DebugMode": false,
+  "MinRevision": 106683,
+  "Author": "ptd",
+  "Dependencies": [
+    "UE4SSExperimentalPW"
+  ],
+  "Tags": [
+    "Utilities",
+    "UE4SS"
+  ],
+  "InstallRule": [
+    {
+      "Type": "Paks",
+      "Targets": [
+        "./Paks/"
+      ]
+    },
+    {
+      "Type": "Lua",
+      "Targets": [
+        "."
+      ]
+    }
+  ]
 }

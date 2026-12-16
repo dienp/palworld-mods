@@ -1,22 +1,71 @@
 # Visible Fishing Salvage Spots
 
-A Palworld 1.0 client-side visual mod intended to make fishing salvage spots
-easier to notice from a distance and against visually busy water.
+Version `1.1.2` targets Palworld `1.1.0.106683` (Steam build `27199634`)
+and requires UE4SS 4.0.0. Type `/salvagefx` in chat to customize the
+markers on normal and Rank 2 salvage spots.
 
-## Features
+## Package
 
-- Add a clear visual cue to active fishing salvage spots.
-- Prefer a brighter emissive effect, stronger contrast, or a vertical marker.
-- Avoid changing spawn rates, rewards, interaction distance, or save data.
-- Ship as a lightweight Paks mod unless investigation shows the visual is
-  created dynamically and requires a runtime hook.
+Install the full `package/VisibleFishingSalvageSpots` payload with both
+`Scripts/main.lua` and `Paks/VisibleFishingSalvageSpots_1.1.1_P.pak`.
+The pak version stays at 1.1.1 because the panel update only changed Lua
+and the manifest. Build the pak locally after cloning. Remove any older
+copy of the mod before testing and restart Palworld after changing paks.
 
-## Production release
+## Rebuild
 
-The Workshop-ready production build is:
+From this project directory, use PowerShell 7, .NET 8, repak 0.2.3 with
+Oodle support, and a local Palworld mappings file.
 
-`package/VisibleFishingSalvageSpots/Paks/VisibleFishingSalvageSpots_1.1.0_P.pak`
+```powershell
+./scripts/build-pak.ps1 -GamePath $gameRoot -RepakPath $repakExe -MappingsPath $usmap
+```
 
-It gives normal and Rank 2 salvage spots Palworld's original, unmodified
-`NS_Dungeon_Gate_In_WorldTree` marker, plus stronger emissive salvage
-materials. The mod packages no cloned or modified Niagara system.
+The script reads the installed game pak, checks the game revision and
+marker assets, then verifies both actors and materials before copying the
+pak into the payload. Extracted originals and intermediate files stay in
+the ignored `work` directory. See [test results](docs/testing.md).
+
+## In-game appearance panel
+
+In a world, submit `/salvagefx` in chat to open the panel. The client
+checks the local player's outgoing text. Only the exact command opens
+the panel. No keybindings, subcommands or Unreal console are required.
+The mod does not request server administrator access. Chat must be
+available and must reach the local Palworld chat function.
+
+The compact panel sits above the lower-right HUD. Click the arrows to
+cycle markers or choose **Off**. Drag **Size** to scale the marker from
+25% to 200%. Click **Ã—** to close. Edits apply immediately to loaded
+Rank 1 and Rank 2 spots and save automatically.
+
+| Marker | Appearance |
+| --- | --- |
+| Bloom | Broad pink gate |
+| Tide | Bright blue-green gate |
+| Twins | Two slim shafts of pink and cyan light |
+| Halo | Cyan column inside a low pink ring |
+| Beam | Slender pink column with white sparkles |
+
+All five markers attach to the spot and use fixed dimensions in the
+world. The two shafts can overlap when viewed end-on. Older Beacon,
+Bubbles and Glow only selections load as Bloom. Saved size and enabled
+state carry over. The panel ignores legacy brightness values and uses
+neutral lighting for the salvage mesh. **Off** hides the gate and
+restores the ordinary bubbles. Restoring the original star requires
+disabling the pak and restarting.
+
+The client saves preferences in `%LOCALAPPDATA%\VisibleFishingSalvageSpots.ini`
+and loads them at startup or on Lua reload. All characters on this Windows
+profile share them. Newly streamed spots receive the current selection.
+A failed save displays a warning and is retried on close.
+
+From the repository root, use PowerShell 7 to build the test ZIP.
+
+```powershell
+./scripts/package-targeting-salvage-dev.ps1 -Packages VisibleFishingSalvageSpots
+```
+
+The test ZIP enables diagnostics in a copy of the release script.
+Run `lua packages/VisibleFishingSalvageSpots/tests/reload.lua` from the
+repository root for the offline release panel tests.
